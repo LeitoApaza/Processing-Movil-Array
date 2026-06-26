@@ -1,0 +1,53 @@
+
+class Movil {
+  float x, y;
+  float velocidad = 0.08;
+
+  Movil(float x, float y) {
+    this.x = x;
+    this.y = y;
+  }
+
+  void seguir(float objetivoX, float objetivoY) {
+    x += (objetivoX - x) * velocidad;
+    y += (objetivoY - y) * velocidad;
+  }
+
+  void mostrar() {
+    fill(0, 150, 255);
+    noStroke();
+    ellipse(x, y, 20, 20);
+  }
+}
+
+
+------
+
+
+Movil[] moviles = new Movil[10];
+
+void setup() {
+  size(800, 600);
+
+  for (int i = 0; i < moviles.length; i++) {
+    moviles[i] = new Movil(width/2, height/2);
+  }
+}
+
+void draw() {
+  background(240);
+
+  
+  for (int i = 0; i < moviles.length - 1; i++) {
+    moviles[i].seguir(moviles[i + 1].x, moviles[i + 1].y);
+  }
+
+  
+  moviles[moviles.length - 1].seguir(mouseX, mouseY);
+
+  
+  for (int i = 0; i < moviles.length; i++) {
+    moviles[i].mostrar();
+  }
+}
+
